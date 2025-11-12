@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Booking Chatbot</title>
+    <style>
+        /* Full-page background image */
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-image: url('https://res.cloudinary.com/dnmnqrcw3/image/upload/v1731226449/FSPM-room-interior-56a4c1193df78cf772842d50_fowumr.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Overlay for better readability */
+        .overlay {
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 40px;
+            width: 90%;
+            max-width: 700px;
+            text-align: center;
+            margin-top: 60px;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+            position: absolute;
+            left: 50px; /* Slightly move the header to the right */
+            transition: all 0.3s ease;
+        }
+
+        .overlay h1 {
+            font-size: 3.5em;
+            font-weight: 700;
+            color: #3a58de; /* The requested blue color */
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+            margin: 0;
+        }
+
+        .overlay p {
+            font-size: 1.5em;
+            margin-top: 20px;
+            color: #fff;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+        }
+
+        /* Button Style */
+        .overlay button {
+            padding: 15px 35px;
+            margin-top: 30px;
+            background-color: #3a58de; /* The requested blue color */
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            transition: all 0.4s ease;
+            letter-spacing: 1px;
+        }
+
+        .overlay button:hover {
+            background-color: #2c47a4; /* Darker blue for hover effect */
+            transform: scale(1.05);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Positioning the chatbot */
+        .chat-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            text-align: center;
+            border-radius: 50%;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.4);
+            background-color: #3a58de; /* The requested blue color */
+            padding: 20px;
+            display: none; /* Initially hidden */
+            transition: all 0.5s ease;
+        }
+
+        /* Styling the chatbot popup */
+        .chat-widget iframe {
+            border: none;
+        }
+
+        /* Hover effect on chat button */
+        .chat-container:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Footer Section (optional) */
+        .footer {
+            position: fixed;
+            bottom: 20px;
+            color: #fff;
+            font-size: 1.2em;
+            font-weight: 500;
+            text-align: center;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header Section with Overlay and Title -->
+    <div class="overlay">
+        <h1>Hotel Booking Chatbot</h1>
+        <p>We're here to help you book the perfect stay!</p>
+        <button onclick="startChat()">Start Chatting</button>
+    </div>
+
+    <!-- Chatbot Script (initially hidden) -->
+    <div class="chat-container" id="chatbox">
+        <script type="text/javascript">
+            (function(d, m) {
+                var kommunicateSettings = {
+                    "appId": "46bb482503c38334a066566bf79c99cc",
+                    "popupWidget": true,
+                    "automaticChatOpenOnNavigation": true
+                };
+                var s = document.createElement("script");
+                s.type = "text/javascript";
+                s.async = true;
+                s.src = "https://widget.kommunicate.io/v2/kommunicate.app";
+                var h = document.getElementsByTagName("head")[0];
+                h.appendChild(s);
+                window.kommunicate = m;
+                m._globals = kommunicateSettings;
+            })(document, window.kommunicate || {});
+
+            function startChat() {
+                // Show the chat container when the button is clicked
+                document.getElementById('chatbox').style.display = 'block';
+            }
+        </script>
+    </div>
+
+    <!-- Footer Section (optional) -->
+    <div class="footer">
+        <p>&copy; 2024 Hotel Booking. All Rights Reserved.</p>
+    </div>
+</body>
+
+</html>
